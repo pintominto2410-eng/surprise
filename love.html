@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>❤️ Surprise ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+background:linear-gradient(135deg,#ff758c,#ff7eb3,#8e44ad);
+height:100vh;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+#bg{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.float{
+position:absolute;
+bottom:-50px;
+animation:fly linear forwards;
+}
+
+@keyframes fly{
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+20%{
+opacity:1;
+}
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+}
+
+#main{
+text-align:center;
+z-index:10;
+color:white;
+}
+
+button{
+padding:12px 24px;
+border:none;
+border-radius:10px;
+font-size:18px;
+cursor:pointer;
+margin:8px;
+}
+
+#quote{
+margin-top:25px;
+font-size:28px;
+font-weight:bold;
+}
+
+#choice{
+display:none;
+margin-top:20px;
+}
+
+img{
+border-radius:15px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="bg"></div>
+
+<div id="main">
+
+<h1>❤️ A Small Surprise ❤️</h1>
+
+<br>
+
+<button onclick="showQuote()">
+Click Here ❤️
+</button>
+
+<div id="quote"></div>
+
+<div id="choice">
+
+<button onclick="showQR()">
+Okay, I will send 💸
+</button>
+
+<button id="noBtn"
+onclick="moveNo(this)">
+No 😅
+</button>
+
+</div>
+
+</div>
+
+<script>
+
+const emojis=[
+"❤️","💖","💕","💘",
+"💓","💞","💋","😘"
+];
+
+setInterval(function(){
+
+let x=document.createElement("div");
+x.className="float";
+
+x.innerHTML=
+emojis[Math.floor(
+Math.random()*emojis.length)];
+
+x.style.left=
+Math.random()*100+"vw";
+
+x.style.fontSize=
+(20+Math.random()*25)+"px";
+
+x.style.animationDuration=
+(4+Math.random()*3)+"s";
+
+document.getElementById("bg")
+.appendChild(x);
+
+setTimeout(()=>{
+x.remove();
+},7000);
+
+},250);
+
+function showQuote(){
+
+document.getElementById(
+"quote").innerHTML=
+
+"✨ If you're beautiful, send me ₹50 😜❤️ ✨";
+
+document.getElementById(
+"choice").style.display="block";
+
+}
+
+let c=0;
+
+function moveNo(btn){
+
+if(c==0){
+
+c++;
+
+btn.style.position="absolute";
+
+btn.style.left=
+(Math.random()*70+10)+"%";
+
+btn.style.top=
+(Math.random()*60+20)+"%";
+
+}
+
+else{
+
+showBuffalo();
+
+}
+
+}
+
+function showBuffalo(){
+
+document.getElementById("main").innerHTML=`
+
+<h1>😂 Enduku? Nuvvu beautiful gaa levaa? ❤️</h1>
+
+<br>
+
+<img src="buffalo.jpg" width="250">
+
+<br><br>
+
+<h2>nv ee photo same haa 😂</h2>
+
+<br>
+
+<h3>
+😂 Nuvvu beautiful kaakapothe
+elantii gang lo join avvu! 🐃❤️
+</h3>
+
+<br>
+
+<button onclick="goHome()">
+Yes
+</button>
+
+<button onclick="moneyPage()">
+No
+</button>
+
+`;
+
+}
+
+function goHome(){
+
+location.reload();
+
+}
+
+function moneyPage(){
+
+document.getElementById("main").innerHTML=`
+
+<h1>
+
+aithee 60rs kottu..<br><br>
+
+mundhee koduthee
+50rs tho aipovu gaa 😜
+
+</h1>
+
+<br><br>
+
+<button onclick="showQR()">
+
+Sare... Kodutha ❤️
+
+</button>
+
+`;
+
+}
+
+function showQR(){
+
+document.getElementById("main").innerHTML=`
+
+<h1>
+Scan & Pay ❤️
+</h1>
+
+<br>
+
+<img src="myqr.png"
+width="260">
+
+<br><br>
+
+<a href="myqr.png"
+download="MyQR.png">
+
+<button>
+
+⬇️ Download QR
+
+</button>
+
+</a>
+
+<br><br>
+
+<button
+onclick="lastPage()">
+
+Done ❤️
+
+</button>
+
+`;
+
+}
+
+
+function lastPage(){
+
+document.getElementById("main").innerHTML=`
+
+<div style="
+font-size:32px;
+font-weight:bold;
+line-height:1.8;
+text-shadow:0px 0px 10px black;
+">
+
+visit the site again and pay again 💕
+<br><br>
+
+thank you 💕
+<br><br>
+
+love you 💕
+<br><br>
+
+byee 🥲
+
+</div>
+
+`;
+
+}
+
+</script>
+ </body>
+  </html>
